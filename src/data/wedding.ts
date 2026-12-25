@@ -19,12 +19,16 @@ export interface RsvpRecord {
 }
 
 export const COUPLE_IMAGE_PATH = '/assets/aistudio/image_c54f8a4b.png';
+export const QR_CODE_IMAGE_PATH = '/assets/aistudio/kasun_nethmi_wedding_qr_fb4ddf68.png';
+export const INTRO_VIDEO_PATH =
+  '/assets/aistudio/Looking_our_best____couple__couplegoal__highschoolsweethearts__weddingtransition__wedding_720p_cda66dd5.mp4';
 
 export const WEDDING = {
   groom: 'Kasun',
   bride: 'Nethmi',
   coupleDisplay: 'Kasun & Nethmi',
   monogram: 'K & N',
+  invitationUrl: 'https://kasun-nethmi-digital-wedding-invitation.vercel.app',
   tagline: 'Together with their families, invite you to celebrate their wedding',
   dateLabel: 'Sunday, August 15, 2027',
   shortDate: 'August 15, 2027',

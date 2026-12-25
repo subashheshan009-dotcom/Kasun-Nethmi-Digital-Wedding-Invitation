@@ -73,20 +73,23 @@ export function CountdownSection() {
               9:30 AM Sri Lanka Time
             </p>
           </div>
+        </Reveal>
 
-          <div
-            className="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-rule"
-            aria-live="off"
-          >
-            {units.map((unit, index) => (
-              <div
-                key={unit.label}
-                className={`py-7 sm:py-9 px-4 text-center border-rule ${
-                  index % 2 === 1 ? 'border-l' : ''
-                } ${index >= 2 ? 'border-t sm:border-t-0' : ''} ${
-                  index === 2 ? 'sm:border-l' : ''
-                }`}
-              >
+        <div
+          className="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-rule"
+          aria-live="off"
+        >
+          {units.map((unit, index) => (
+            <Reveal
+              key={unit.label}
+              delayMs={index * 80}
+              className={`border-rule ${
+                index % 2 === 1 ? 'border-l' : ''
+              } ${index >= 2 ? 'border-t sm:border-t-0' : ''} ${
+                index === 2 ? 'sm:border-l' : ''
+              }`}
+            >
+              <div className="py-7 sm:py-9 px-4 text-center transition-colors duration-300 hover:bg-ivory/45">
                 <div className="font-serif text-5xl sm:text-6xl font-medium leading-none text-ink tabular-nums tracking-tight">
                   {unit.value}
                 </div>
@@ -94,9 +97,9 @@ export function CountdownSection() {
                   {unit.label}
                 </div>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

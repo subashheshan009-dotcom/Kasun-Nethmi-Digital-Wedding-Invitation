@@ -90,11 +90,13 @@ export function RsvpSection() {
               we may warmly prepare for your arrival.
             </p>
           </div>
+        </Reveal>
 
-          <div className="bg-paper border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)]">
+        <Reveal delayMs={140} variant="scale">
+          <div className="card-gold-accent bg-paper border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)] transition-shadow duration-500 hover:shadow-[0_24px_56px_-34px_rgba(154,118,56,0.2)]">
             {submitted ? (
-              <div className="text-center py-4">
-                <div className="w-12 h-12 rounded-full bg-sage-mist border border-sage/20 text-sage mx-auto flex items-center justify-center mb-5">
+              <div key="rsvp-confirmed" className="text-center py-4 state-swap-enter">
+                <div className="w-12 h-12 rounded-full bg-sage-mist border border-sage/20 text-sage mx-auto flex items-center justify-center mb-5 check-settle">
                   <Check className="w-6 h-6" aria-hidden="true" />
                 </div>
 
@@ -148,7 +150,7 @@ export function RsvpSection() {
                     href={buildWhatsAppRsvpUrl(submitted)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-sage hover:bg-ink text-ivory text-sm font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-sage hover:bg-ink hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-ivory text-sm font-medium rounded-sm transition-[background-color,transform,box-shadow] duration-200 hover:shadow-[0_10px_24px_-12px_rgba(74,94,80,0.5)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Send Confirmation on WhatsApp
@@ -156,7 +158,7 @@ export function RsvpSection() {
                   <button
                     type="button"
                     onClick={handleEditRsvp}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-ivory border border-rule hover:border-gold-line text-ink text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-ivory border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-ink text-sm font-medium rounded-sm transition-[border-color,transform,background-color] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <RotateCcw className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
                     Update RSVP
@@ -164,7 +166,12 @@ export function RsvpSection() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+              <form
+                key="rsvp-form"
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-6 state-swap-enter"
+              >
                 {/* Guest Name */}
                 <div>
                   <label
@@ -184,10 +191,10 @@ export function RsvpSection() {
                       if (error) setError('');
                     }}
                     placeholder="e.g., Dilshan Perera & Family"
-                    className="w-full min-h-[48px] px-4 py-3 text-[15px] bg-ivory/70 border border-rule rounded-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-gold focus:bg-paper transition-colors"
+                    className="w-full min-h-[48px] px-4 py-3 text-[15px] bg-ivory/70 border border-rule rounded-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-gold focus:bg-paper transition-[border-color,background-color] duration-200"
                   />
                   {error && (
-                    <p role="alert" className="mt-2 text-xs text-red-700">
+                    <p role="alert" className="mt-2 text-xs text-red-700 state-swap-enter">
                       {error}
                     </p>
                   )}
@@ -203,14 +210,14 @@ export function RsvpSection() {
                       type="button"
                       onClick={() => setAttending('yes')}
                       aria-pressed={attending === 'yes'}
-                      className={`min-h-[48px] px-4 py-3 rounded-sm border text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      className={`min-h-[48px] px-4 py-3 rounded-sm border text-sm font-medium flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                         attending === 'yes'
                           ? 'bg-sage border-sage text-ivory'
                           : 'bg-ivory/60 border-rule text-ink hover:border-gold-line'
                       }`}
                     >
                       {attending === 'yes' && (
-                        <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Check className="w-4 h-4 shrink-0 check-settle" aria-hidden="true" />
                       )}
                       Yes, Joyfully Attending
                     </button>
@@ -219,14 +226,14 @@ export function RsvpSection() {
                       type="button"
                       onClick={() => setAttending('no')}
                       aria-pressed={attending === 'no'}
-                      className={`min-h-[48px] px-4 py-3 rounded-sm border text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      className={`min-h-[48px] px-4 py-3 rounded-sm border text-sm font-medium flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                         attending === 'no'
                           ? 'bg-ink border-ink text-ivory'
                           : 'bg-ivory/60 border-rule text-ink hover:border-gold-line'
                       }`}
                     >
                       {attending === 'no' && (
-                        <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Check className="w-4 h-4 shrink-0 check-settle" aria-hidden="true" />
                       )}
                       Regretfully Unable
                     </button>
@@ -235,7 +242,7 @@ export function RsvpSection() {
 
                 {/* Number of Guests Stepper */}
                 {attending === 'yes' && (
-                  <div className="flex items-center justify-between gap-4 py-4 px-4 bg-ivory/60 border border-rule rounded-sm">
+                  <div className="state-swap-enter flex items-center justify-between gap-4 py-4 px-4 bg-ivory/60 border border-rule rounded-sm">
                     <div>
                       <p className="text-sm font-medium text-ink">Number of Guests</p>
                       <p className="text-xs text-ink-muted">Including yourself</p>
@@ -246,12 +253,13 @@ export function RsvpSection() {
                         onClick={() => setGuestCount((prev) => Math.max(1, prev - 1))}
                         disabled={guestCount <= 1}
                         aria-label="Decrease number of guests"
-                        className="w-11 h-11 rounded-sm border border-rule bg-paper text-ink flex items-center justify-center hover:border-gold-line disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                        className="w-11 h-11 rounded-sm border border-rule bg-paper text-ink flex items-center justify-center hover:border-gold-line active:scale-[0.94] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-[border-color,transform,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                       >
                         <Minus className="w-4 h-4" aria-hidden="true" />
                       </button>
                       <span
-                        className="w-7 text-center font-serif text-2xl font-medium text-ink tabular-nums"
+                        key={guestCount}
+                        className="w-7 text-center font-serif text-2xl font-medium text-ink tabular-nums count-pop"
                         aria-live="polite"
                       >
                         {guestCount}
@@ -261,7 +269,7 @@ export function RsvpSection() {
                         onClick={() => setGuestCount((prev) => Math.min(6, prev + 1))}
                         disabled={guestCount >= 6}
                         aria-label="Increase number of guests"
-                        className="w-11 h-11 rounded-sm border border-rule bg-paper text-ink flex items-center justify-center hover:border-gold-line disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                        className="w-11 h-11 rounded-sm border border-rule bg-paper text-ink flex items-center justify-center hover:border-gold-line active:scale-[0.94] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-[border-color,transform,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                       >
                         <Plus className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -284,7 +292,7 @@ export function RsvpSection() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Vegetarian meal preference or warm wishes for the couple..."
-                    className="w-full px-4 py-3 text-[15px] bg-ivory/70 border border-rule rounded-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-gold focus:bg-paper transition-colors resize-none"
+                    className="w-full px-4 py-3 text-[15px] bg-ivory/70 border border-rule rounded-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:border-gold focus:bg-paper transition-[border-color,background-color] duration-200 resize-none"
                   />
                 </div>
 
@@ -292,7 +300,7 @@ export function RsvpSection() {
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <button
                     type="submit"
-                    className="flex-1 min-h-[48px] px-7 py-3 bg-ink hover:bg-sage text-ivory text-sm font-medium tracking-wide rounded-sm transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                    className="btn-gold-sheen flex-1 min-h-[48px] px-7 py-3 bg-ink hover:bg-sage hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-ivory text-sm font-medium tracking-wide rounded-sm transition-[background-color,transform,box-shadow] duration-200 hover:shadow-[0_10px_24px_-12px_rgba(74,94,80,0.5)] cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                   >
                     Confirm RSVP
                   </button>
@@ -309,7 +317,7 @@ export function RsvpSection() {
                       persistRsvp(previewRecord);
                       setSubmitted(previewRecord);
                     }}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-paper border border-gold-line hover:border-gold text-ink text-sm font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="btn-gold-sheen inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-paper border border-gold-line hover:border-gold hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-ink text-sm font-medium rounded-sm transition-[border-color,transform,background-color] duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <MessageCircle className="w-4 h-4 text-sage shrink-0" aria-hidden="true" />
                     WhatsApp RSVP
@@ -318,7 +326,9 @@ export function RsvpSection() {
               </form>
             )}
           </div>
+        </Reveal>
 
+        <Reveal delayMs={240} variant="fade">
           <FloralDivider className="mt-16" />
         </Reveal>
       </div>

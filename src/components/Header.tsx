@@ -59,7 +59,7 @@ export function Header() {
         <div className="shrink-0">
           <a
             href="#rsvp"
-            className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs sm:text-sm font-medium tracking-wide text-paper bg-sage hover:bg-ink transition-colors rounded-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+            className="btn-gold-sheen inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs sm:text-sm font-medium tracking-wide text-paper bg-sage hover:bg-ink hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,transform,box-shadow] duration-200 rounded-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
           >
             RSVP
           </a>

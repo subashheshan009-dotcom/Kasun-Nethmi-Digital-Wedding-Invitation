@@ -36,9 +36,9 @@ export function ScheduleSection() {
         {/* Clean editorial timeline grid */}
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {SCHEDULE_EVENTS.map((event, idx) => (
-            <Reveal key={event.id} delayMs={idx * 120}>
-              <article className="relative h-full bg-paper border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-colors duration-200 hover:border-gold-line">
-                <CornerSprig className="w-10 h-10 absolute top-2 left-2 pointer-events-none opacity-75" />
+            <Reveal key={event.id} delayMs={idx * 140} variant="scale">
+              <article className="card-gold-accent group relative h-full bg-paper border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-line hover:shadow-[0_22px_48px_-30px_rgba(154,118,56,0.22)]">
+                <CornerSprig className="w-10 h-10 absolute top-2 left-2 pointer-events-none opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div>
                   {/* Quiet editorial index + unboxed time metadata */}
@@ -74,7 +74,7 @@ export function ScheduleSection() {
                         className="flex items-baseline gap-3 text-sm text-ink"
                       >
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-gold-light shrink-0 translate-y-[-1px]"
+                          className="w-1.5 h-1.5 rounded-full bg-gold-light shrink-0 translate-y-[-1px] transition-transform duration-300 group-hover:scale-125"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -92,13 +92,13 @@ export function ScheduleSection() {
         </div>
 
         {/* Quiet utility bar to save the wedding date */}
-        <Reveal delayMs={180}>
+        <Reveal delayMs={200}>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a
               href={calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink bg-paper border border-gold-line hover:border-gold rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink bg-paper border border-gold-line hover:border-gold hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] rounded-sm transition-[border-color,transform,box-shadow] duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <CalendarPlus className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
               Add to Google Calendar
@@ -106,7 +106,7 @@ export function ScheduleSection() {
             <button
               type="button"
               onClick={downloadIcsCalendarFile}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink-muted hover:text-ink border border-rule hover:border-gold-line bg-transparent rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink-muted hover:text-ink border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-transparent rounded-sm transition-[color,border-color,transform] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               Download Calendar File

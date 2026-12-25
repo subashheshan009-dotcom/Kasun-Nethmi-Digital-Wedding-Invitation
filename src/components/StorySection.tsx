@@ -16,8 +16,10 @@ export function StorySection() {
               A Celebration of Love &amp; Tradition
             </h2>
           </div>
+        </Reveal>
 
-          {/* Parents' quiet blessing lockup */}
+        {/* Parents' quiet blessing lockup */}
+        <Reveal delayMs={100}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 max-w-2xl mx-auto text-center pb-10 border-b border-rule">
             <div>
               <p className="text-xs tracking-[0.16em] text-ink-muted mb-1">
@@ -36,8 +38,10 @@ export function StorySection() {
               </p>
             </div>
           </div>
+        </Reveal>
 
-          {/* Editorial welcome note with refined drop cap */}
+        {/* Editorial welcome note with refined drop cap */}
+        <Reveal delayMs={180}>
           <div className="max-w-2xl mx-auto pt-10 text-left sm:text-center space-y-5 text-[15px] sm:text-base leading-[1.8] text-ink-muted">
             <p className="first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-gold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.85] sm:first-letter:float-none sm:first-letter:text-base sm:first-letter:font-sans sm:first-letter:text-ink-muted sm:first-letter:mr-0">
               Every cherished journey begins quietly—a warm conversation over Ceylon
@@ -51,7 +55,9 @@ export function StorySection() {
               chapter together.
             </p>
           </div>
+        </Reveal>
 
+        <Reveal delayMs={260} variant="scale">
           <blockquote className="max-w-xl mx-auto mt-10 pt-8 border-t border-rule text-center">
             <p className="font-serif italic text-2xl sm:text-[26px] leading-snug text-ink [text-wrap:balance]">
               “Your presence, prayers, and blessings are the finest gifts we could ask
@@ -61,7 +67,9 @@ export function StorySection() {
               — {WEDDING.coupleDisplay}
             </footer>
           </blockquote>
+        </Reveal>
 
+        <Reveal delayMs={320} variant="fade">
           <FloralDivider className="mt-16" />
         </Reveal>
       </div>
