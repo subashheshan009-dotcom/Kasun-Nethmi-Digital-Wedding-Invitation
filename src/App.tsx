@@ -42,7 +42,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen text-ink">
+    <div className="relative min-h-screen bg-transparent text-ink">
       {/* Persistent softly blurred full-viewport ambient video layer */}
       <AmbientBackgroundVideo />
 

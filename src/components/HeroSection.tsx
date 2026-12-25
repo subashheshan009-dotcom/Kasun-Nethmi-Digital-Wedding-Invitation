@@ -74,7 +74,7 @@ export function HeroSection({onOpenInvitation}: HeroSectionProps) {
           </div>
 
           {/* Editorial Invitation Typography */}
-          <div className="order-2 lg:order-1 lg:col-span-6 text-center lg:text-left">
+          <div className="order-2 lg:order-1 lg:col-span-6 text-center lg:text-left bg-[rgba(255,255,255,0.82)] backdrop-blur-[6px] border border-rule/80 rounded-sm px-6 py-8 sm:px-9 sm:py-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.14)]">
             <div className="flex justify-center lg:justify-start mb-4 sm:mb-5 hero-rise-1">
               <WeddingRingsCrest className="w-24 h-11" />
             </div>
@@ -121,7 +121,7 @@ export function HeroSection({onOpenInvitation}: HeroSectionProps) {
 
               <a
                 href="#rsvp"
-                className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 text-sm font-medium text-ink border border-gold-line bg-paper/70 hover:bg-paper hover:border-gold hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,transform,box-shadow] duration-200 rounded-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 text-sm font-medium text-ink border border-gold-line bg-paper/90 hover:bg-paper hover:border-gold hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,transform,box-shadow] duration-200 rounded-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
               >
                 Confirm Attendance
               </a>

@@ -77,7 +77,7 @@ export function RsvpSection() {
     <section id="rsvp" className="scroll-mt-20 py-20 sm:py-28 bg-transparent">
       <div className="max-w-2xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10 bg-[rgba(255,255,255,0.86)] backdrop-blur-[6px] border border-rule/80 rounded-sm px-6 py-6 sm:px-8 sm:py-7 shadow-[0_14px_36px_-28px_rgba(35,34,31,0.12)]">
             <p className="text-xs font-medium tracking-[0.2em] text-sage mb-2.5">
               Kindly Respond
             </p>
@@ -93,7 +93,7 @@ export function RsvpSection() {
         </Reveal>
 
         <Reveal delayMs={140} variant="scale">
-          <div className="card-gold-accent bg-paper/94 backdrop-blur-[4px] border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)] transition-shadow duration-500 hover:shadow-[0_24px_56px_-34px_rgba(154,118,56,0.2)]">
+          <div className="card-gold-accent bg-[rgba(255,255,255,0.92)] backdrop-blur-[6px] border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)] transition-shadow duration-500 hover:shadow-[0_24px_56px_-34px_rgba(154,118,56,0.2)]">
             {submitted ? (
               <div key="rsvp-confirmed" className="text-center py-4 state-swap-enter">
                 <div className="w-12 h-12 rounded-full bg-sage-mist border border-sage/20 text-sage mx-auto flex items-center justify-center mb-5 check-settle">

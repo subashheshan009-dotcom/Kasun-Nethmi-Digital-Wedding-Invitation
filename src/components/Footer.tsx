@@ -35,7 +35,7 @@ export function Footer({onReplayIntro}: FooterProps) {
   };
 
   return (
-    <footer className="bg-white/60 backdrop-blur-[2px] border-t border-rule/85 pt-16 pb-20 sm:pb-16">
+    <footer className="bg-[rgba(255,255,255,0.84)] backdrop-blur-[6px] border-t border-rule/85 pt-16 pb-20 sm:pb-16">
       <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <div className="flex justify-center mb-4">
           <WeddingRingsCrest className="w-20 h-9 opacity-90" />
@@ -70,7 +70,7 @@ export function Footer({onReplayIntro}: FooterProps) {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink-muted hover:text-ink border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-transparent rounded-sm transition-[color,border-color,transform] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink hover:text-ink border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-ivory/80 hover:bg-ivory rounded-sm transition-[color,border-color,transform,background-color] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             {copied ? (
               <span key="copied" className="inline-flex items-center gap-2 check-settle">

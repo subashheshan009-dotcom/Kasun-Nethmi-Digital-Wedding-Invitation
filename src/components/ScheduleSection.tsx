@@ -16,7 +16,7 @@ export function ScheduleSection() {
     <section id="schedule" className="scroll-mt-20 py-16 sm:py-24 bg-transparent">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 bg-[rgba(255,255,255,0.86)] backdrop-blur-[6px] border border-rule/80 rounded-sm px-6 py-6 sm:px-10 sm:py-7 shadow-[0_14px_36px_-28px_rgba(35,34,31,0.12)]">
             <p className="text-xs font-medium tracking-[0.2em] text-sage mb-2.5">
               Order of the Day
             </p>
@@ -37,7 +37,7 @@ export function ScheduleSection() {
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {SCHEDULE_EVENTS.map((event, idx) => (
             <Reveal key={event.id} delayMs={idx * 140} variant="scale">
-              <article className="card-gold-accent group relative h-full bg-paper/92 backdrop-blur-[4px] border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-line hover:shadow-[0_22px_48px_-30px_rgba(154,118,56,0.22)]">
+              <article className="card-gold-accent group relative h-full bg-[rgba(255,255,255,0.9)] backdrop-blur-[6px] border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-line hover:shadow-[0_22px_48px_-30px_rgba(154,118,56,0.22)]">
                 <CornerSprig className="w-10 h-10 absolute top-2 left-2 pointer-events-none opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div>
@@ -106,7 +106,7 @@ export function ScheduleSection() {
             <button
               type="button"
               onClick={downloadIcsCalendarFile}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink-muted hover:text-ink border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-transparent rounded-sm transition-[color,border-color,transform] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium text-ink border border-rule hover:border-gold-line hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-[rgba(255,255,255,0.86)] backdrop-blur-[4px] hover:bg-paper rounded-sm transition-[color,border-color,transform,background-color] duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               Download Calendar File

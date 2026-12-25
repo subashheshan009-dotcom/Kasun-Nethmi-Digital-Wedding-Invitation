@@ -15,18 +15,20 @@ export function QrCodeSection() {
     >
       <div className="max-w-2xl mx-auto px-5 sm:px-8 text-center">
         <Reveal>
-          <p className="text-xs font-medium tracking-[0.2em] text-sage mb-2.5">
-            Instant Access
-          </p>
-          <h2
-            id="qr-code-heading"
-            className="font-serif text-3xl sm:text-4xl font-medium text-ink [text-wrap:balance]"
-          >
-            Digital Invitation QR Code
-          </h2>
-          <p className="mt-3 text-sm sm:text-[15px] text-ink-muted max-w-md mx-auto">
-            Scan to open or share this digital invitation
-          </p>
+          <div className="bg-[rgba(255,255,255,0.86)] backdrop-blur-[6px] border border-rule/80 rounded-sm px-6 py-5 sm:px-8 sm:py-6 max-w-md mx-auto shadow-[0_14px_36px_-28px_rgba(35,34,31,0.12)]">
+            <p className="text-xs font-medium tracking-[0.2em] text-sage mb-2.5">
+              Instant Access
+            </p>
+            <h2
+              id="qr-code-heading"
+              className="font-serif text-3xl sm:text-4xl font-medium text-ink [text-wrap:balance]"
+            >
+              Digital Invitation QR Code
+            </h2>
+            <p className="mt-3 text-sm sm:text-[15px] text-ink-muted max-w-md mx-auto">
+              Scan to open or share this digital invitation
+            </p>
+          </div>
         </Reveal>
 
         <Reveal delayMs={140} variant="scale">
@@ -67,7 +69,7 @@ export function QrCodeSection() {
             href={WEDDING.invitationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 text-xs sm:text-sm text-sage hover:text-ink active:scale-[0.98] underline underline-offset-4 decoration-gold-line hover:decoration-gold transition-[color,transform] duration-200 break-all sm:break-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
+            className="mt-7 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 text-xs sm:text-sm text-sage hover:text-ink active:scale-[0.98] bg-[rgba(255,255,255,0.88)] backdrop-blur-[4px] border border-rule/80 underline underline-offset-4 decoration-gold-line hover:decoration-gold transition-[color,transform] duration-200 break-all sm:break-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
           >
             <span>{WEDDING.invitationUrl.replace(/^https?:\/\//, '')}</span>
             <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

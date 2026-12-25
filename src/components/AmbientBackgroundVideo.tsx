@@ -19,6 +19,7 @@ export function AmbientBackgroundVideo() {
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     video.muted = true;
+    video.defaultMuted = true;
 
     const tryPlay = () => {
       if (prefersReduced) {
@@ -34,6 +35,7 @@ export function AmbientBackgroundVideo() {
     };
 
     tryPlay();
+    video.addEventListener('loadeddata', tryPlay);
     video.addEventListener('canplay', tryPlay);
     const handleFirstGesture = () => {
       if (video.paused && !prefersReduced) {
@@ -43,6 +45,7 @@ export function AmbientBackgroundVideo() {
     window.addEventListener('pointerdown', handleFirstGesture, {once: true, passive: true});
 
     return () => {
+      video.removeEventListener('loadeddata', tryPlay);
       video.removeEventListener('canplay', tryPlay);
       window.removeEventListener('pointerdown', handleFirstGesture);
     };
@@ -50,7 +53,9 @@ export function AmbientBackgroundVideo() {
 
   return (
     <div
-      className="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-[#FAF7F2]"
+      className={`fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden ${
+        videoFailed ? 'bg-[#FAF7F2]' : 'bg-transparent'
+      }`}
       aria-hidden="true"
     >
       {!videoFailed && (
@@ -63,12 +68,12 @@ export function AmbientBackgroundVideo() {
           playsInline
           preload="auto"
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none scale-105 blur-[20px] saturate-[0.9] contrast-[0.98] brightness-[1.02] opacity-90"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none scale-105 blur-[12px] saturate-[1.06] contrast-[1.04] brightness-[0.98] opacity-100"
         />
       )}
 
-      {/* Gentle light ivory/cream wash toning down contrast/color so motion stays calm and subtle */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none bg-[#FAF7F2]/80" />
+      {/* Balanced semi-transparent ivory veil so video motion shows calmly without hurting contrast */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none bg-[rgba(250,247,242,0.58)]" />
     </div>
   );
 }
