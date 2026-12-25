@@ -13,14 +13,8 @@ export function HeroSection({onOpenInvitation}: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden bg-ivory"
+      className="relative min-h-[100svh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden bg-transparent"
     >
-      {/* Subtle full-canvas ivory botanical ambient warmth */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(238,241,237,0.88),transparent_55%),radial-gradient(circle_at_15%_80%,rgba(239,232,216,0.58),transparent_50%)] ambient-mist"
-        aria-hidden="true"
-      />
-
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Couple Watercolor Artwork — first on mobile for WhatsApp-card impact, right column on desktop */}

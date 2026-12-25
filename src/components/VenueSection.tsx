@@ -30,7 +30,7 @@ export function VenueSection() {
   };
 
   return (
-    <section id="venue" className="scroll-mt-20 py-20 sm:py-28 bg-paper border-y border-rule">
+    <section id="venue" className="scroll-mt-20 py-20 sm:py-28 bg-white/55 backdrop-blur-[2px] border-y border-rule/85">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: Venue headline & actions */}

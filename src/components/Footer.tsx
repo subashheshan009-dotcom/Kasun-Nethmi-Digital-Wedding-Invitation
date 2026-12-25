@@ -35,7 +35,7 @@ export function Footer({onReplayIntro}: FooterProps) {
   };
 
   return (
-    <footer className="bg-paper border-t border-rule pt-16 pb-20 sm:pb-16">
+    <footer className="bg-white/60 backdrop-blur-[2px] border-t border-rule/85 pt-16 pb-20 sm:pb-16">
       <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <div className="flex justify-center mb-4">
           <WeddingRingsCrest className="w-20 h-9 opacity-90" />

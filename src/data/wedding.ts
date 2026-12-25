@@ -21,7 +21,9 @@ export interface RsvpRecord {
 export const COUPLE_IMAGE_PATH = '/assets/aistudio/image_c54f8a4b.png';
 export const QR_CODE_IMAGE_PATH = '/assets/aistudio/kasun_nethmi_wedding_qr_fb4ddf68.png';
 export const INTRO_VIDEO_PATH =
-  '/assets/aistudio/Looking_our_best____couple__couplegoal__highschoolsweethearts__weddingtransition__wedding_720p_cda66dd5.mp4';
+  '/assets/aistudio/Blue_Floral_Aesthetic_Muslim_Wedding_Video_Invitation_9556b21f.mp4';
+export const AMBIENT_BG_VIDEO_PATH =
+  '/assets/aistudio/Unbreakable_Bonds__Bride___Her_Tribe___Gayan___Poojani___Wedding_Day__Danushka_Senadeera_Production__1080p60_dc408df6.mp4';
 
 export const WEDDING = {
   groom: 'Kasun',

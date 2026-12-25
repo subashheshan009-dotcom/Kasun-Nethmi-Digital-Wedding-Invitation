@@ -74,7 +74,7 @@ export function RsvpSection() {
   };
 
   return (
-    <section id="rsvp" className="scroll-mt-20 py-20 sm:py-28 bg-ivory">
+    <section id="rsvp" className="scroll-mt-20 py-20 sm:py-28 bg-transparent">
       <div className="max-w-2xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="text-center mb-10 sm:mb-12">
@@ -93,7 +93,7 @@ export function RsvpSection() {
         </Reveal>
 
         <Reveal delayMs={140} variant="scale">
-          <div className="card-gold-accent bg-paper border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)] transition-shadow duration-500 hover:shadow-[0_24px_56px_-34px_rgba(154,118,56,0.2)]">
+          <div className="card-gold-accent bg-paper/94 backdrop-blur-[4px] border border-rule rounded-sm p-6 sm:p-10 shadow-[0_18px_48px_-34px_rgba(35,34,31,0.16)] transition-shadow duration-500 hover:shadow-[0_24px_56px_-34px_rgba(154,118,56,0.2)]">
             {submitted ? (
               <div key="rsvp-confirmed" className="text-center py-4 state-swap-enter">
                 <div className="w-12 h-12 rounded-full bg-sage-mist border border-sage/20 text-sage mx-auto flex items-center justify-center mb-5 check-settle">

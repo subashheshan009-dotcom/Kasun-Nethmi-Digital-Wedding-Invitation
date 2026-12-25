@@ -11,7 +11,7 @@ export function QrCodeSection() {
     <section
       id="qr-code"
       aria-labelledby="qr-code-heading"
-      className="pb-20 sm:pb-28 bg-ivory"
+      className="pb-20 sm:pb-28 bg-transparent"
     >
       <div className="max-w-2xl mx-auto px-5 sm:px-8 text-center">
         <Reveal>

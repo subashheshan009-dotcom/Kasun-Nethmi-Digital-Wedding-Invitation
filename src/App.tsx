@@ -4,6 +4,7 @@
  */
 
 import React, {useCallback, useState} from 'react';
+import {AmbientBackgroundVideo} from './components/AmbientBackgroundVideo';
 import {CountdownSection} from './components/CountdownSection';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
@@ -41,7 +42,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-ivory text-ink">
+    <div className="relative min-h-screen text-ink">
+      {/* Persistent softly blurred full-viewport ambient video layer */}
+      <AmbientBackgroundVideo />
+
       <IntroVideoStage
         key={introRunKey}
         visible={showIntro}
@@ -49,7 +53,7 @@ export default function App() {
       />
 
       <div
-        className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`relative z-10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           showIntro ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
         }`}
       >

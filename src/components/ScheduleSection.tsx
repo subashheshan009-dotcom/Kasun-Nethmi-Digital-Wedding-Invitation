@@ -13,7 +13,7 @@ export function ScheduleSection() {
   const calendarUrl = buildGoogleCalendarUrl();
 
   return (
-    <section id="schedule" className="scroll-mt-20 py-16 sm:py-24 bg-ivory">
+    <section id="schedule" className="scroll-mt-20 py-16 sm:py-24 bg-transparent">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
@@ -37,7 +37,7 @@ export function ScheduleSection() {
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {SCHEDULE_EVENTS.map((event, idx) => (
             <Reveal key={event.id} delayMs={idx * 140} variant="scale">
-              <article className="card-gold-accent group relative h-full bg-paper border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-line hover:shadow-[0_22px_48px_-30px_rgba(154,118,56,0.22)]">
+              <article className="card-gold-accent group relative h-full bg-paper/92 backdrop-blur-[4px] border border-rule rounded-sm p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-line hover:shadow-[0_22px_48px_-30px_rgba(154,118,56,0.22)]">
                 <CornerSprig className="w-10 h-10 absolute top-2 left-2 pointer-events-none opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div>

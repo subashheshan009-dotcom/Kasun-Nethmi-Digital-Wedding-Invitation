@@ -5,7 +5,7 @@ import {Reveal} from './Reveal';
 
 export function StorySection() {
   return (
-    <section id="story" className="scroll-mt-20 py-20 sm:py-28 bg-ivory">
+    <section id="story" className="scroll-mt-20 py-20 sm:py-28 bg-transparent">
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="text-center mb-10 sm:mb-12">

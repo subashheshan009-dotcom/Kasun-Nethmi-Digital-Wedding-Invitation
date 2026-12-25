@@ -52,7 +52,7 @@ export function CountdownSection() {
   return (
     <section
       aria-label="Countdown to the wedding"
-      className="relative bg-paper border-y border-rule py-14 sm:py-20"
+      className="relative bg-white/55 backdrop-blur-[2px] border-y border-rule/85 py-14 sm:py-20"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <Reveal>
