@@ -1,0 +1,6 @@
+{
+  "name": "Kasun & Nethmi — Digital Wedding Invitation",
+  "description": "A luxury, mobile-first Sri Lankan digital wedding invitation for Kasun & Nethmi featuring live countdown, ceremony schedule, venue directions, and WhatsApp RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
